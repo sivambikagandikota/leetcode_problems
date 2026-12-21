@@ -1,0 +1,19 @@
+class Solution {
+public:
+    vector<int> shuffle(vector<int>& nums, int n) {
+        vector<int> narr(2*n);
+        int total=2*n;
+        for(int i=0;i<total;i++)
+        {
+            if (i%2==0)
+            {
+                narr[i]=nums[i/2];
+            }
+            else
+            {
+                narr[i]=nums[n+i/2];
+            }
+        }
+        return narr;
+    }
+};
