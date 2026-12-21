@@ -1,0 +1,43 @@
+class Solution {
+public:
+    int countConsistentStrings(string allowed, vector<string>& words) {
+        int count = 0, n1;
+        int n;
+        n = words.size();
+
+        for (int i = 0; i < n; i++)
+        {
+            n1 = words[i].size();
+            bool isConsistent = true;
+
+            for (int i1 = 0; i1 < n1; i1++)
+            {
+                bool found = false;
+
+                for (char x : allowed)
+                {
+                    if (x == words[i][i1])
+                    {
+                        found = true;
+                        break;
+                    }
+                }
+
+                // If character wasn't found in allowed, mark word as invalid
+                if (!found)
+                {
+                    isConsistent = false;
+                    break;
+                }
+            }
+
+            // Only count if every character was found in allowed
+            if (isConsistent)
+            {
+                count = count + 1;
+            }
+        }
+
+        return count;
+    }
+};
